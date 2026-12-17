@@ -1,496 +1,286 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<title>Wluarius Sports | Transfer Merkezi</title>
+<title>Wluarius Sports | Transfer Radar</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#080b12;--panel:#101622;--panel2:#172234;
---line:#253247;--blue:#438cff;--cyan:#51d5ff;
---white:#f4f7fc;--muted:#8793a5;
---green:#32d69b;--red:#ff667d;--yellow:#ffcb6b;
-}
+:root{--bg:#080d17;--panel:#101927;--line:#26364b;--blue:#438cff;--cyan:#5dd8ff;--white:#f4f7fc;--muted:#91a0b4;--green:#39d6a0;--yellow:#ffc96b}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
-a{text-decoration:none;color:inherit}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1200px,92%);margin:auto}
-header{height:76px;border-bottom:1px solid #ffffff12;background:#080b12ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,92%);margin:auto}
+header{height:75px;background:#080d17ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;letter-spacing:1px}
-.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#438cff,#1551bd);display:grid;place-items:center;border-radius:10px;font-family:"Barlow Condensed";font-size:29px}
-.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px}
-.logo em{color:var(--blue);font-style:normal}
-nav{display:flex;gap:28px}
-nav a{font-size:11px;color:#aab5c5;font-weight:800}
+.brand{font-weight:900;letter-spacing:1px;font-size:17px}
+.brand span{color:var(--blue)}
+nav{display:flex;gap:25px}
+nav a{font-size:10px;font-weight:800;color:#aab6c8}
 nav a:hover{color:white}
-.header-right{display:flex;gap:15px;align-items:center}
-.live{font-size:10px;font-weight:800;display:flex;align-items:center;gap:8px}
-.live i{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
-.menu{display:none;background:none;border:0;color:white;font-size:24px}
-.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900;margin-bottom:18px}
-.hero h1{font-family:"Barlow Condensed";font-size:clamp(70px,9vw,110px);line-height:.85}
-.hero h1 span{color:var(--blue)}
-.hero p{color:var(--muted);font-size:13px;line-height:1.9;margin:25px 0;max-width:470px}
-.btn{display:inline-block;background:linear-gradient(120deg,#438cff,#2160ce);padding:15px 22px;border-radius:6px;font-size:11px;font-weight:900}
-.hero-image{height:360px;border-radius:12px;overflow:hidden;position:relative;background:#14243b}
-.hero-image img{width:100%;height:100%;object-fit:cover;opacity:.8}
-.hero-image div{position:absolute;bottom:25px;left:25px;font-family:"Barlow Condensed";font-size:32px;font-weight:900}
-.ticker{height:44px;background:#111b2b;border-block:1px solid var(--line);display:flex;align-items:center;overflow:hidden;white-space:nowrap}
-.ticker strong{background:var(--blue);height:100%;display:grid;place-items:center;padding:0 18px;font-size:10px}
-.ticker span{padding-left:35px;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--cyan)}
-.section{padding:65px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
-.section-head h2{font-family:"Barlow Condensed";font-size:42px}
-.section-head h2 span{color:var(--blue)}
-.muted{color:var(--muted);font-size:10px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filter{background:var(--panel);border:1px solid var(--line);padding:9px 15px;border-radius:5px;color:var(--muted);font-size:10px;font-weight:800}
-.filter.active,.filter:hover{background:var(--blue);color:white;border-color:var(--blue)}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.news-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.25s}
-.news-card:hover{transform:translateY(-4px);border-color:var(--blue)}
-.news-img{height:180px;background:var(--panel2);position:relative}
-.news-img img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:12px;left:12px;background:var(--blue);padding:6px 9px;border-radius:3px;font-size:9px;font-weight:900}
-.badge.official{background:#087f62}
-.badge.strong{background:#2867c7}
-.news-body{padding:17px}
-.news-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-bottom:12px}
-.news-body h3{font-size:14px;line-height:1.5;margin-bottom:10px}
-.news-body p{font-size:11px;color:var(--muted);line-height:1.7}
-.source{display:block;margin-top:12px;color:var(--cyan);font-size:10px}
-.news-actions{display:flex;gap:8px;margin-top:14px}
-.small-btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:7px 10px;border-radius:4px;font-size:9px}
-.rumours{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.rumour{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:8px;display:flex;justify-content:space-between;gap:10px}
-.rumour strong{font-size:13px}
-.rumour p{font-size:10px;color:var(--muted);margin-top:7px}
-.status{color:var(--yellow);font-size:9px;font-weight:900}
-.newsletter{margin:40px 0 75px;padding:40px;background:linear-gradient(120deg,#142c4c,#101725);border:1px solid #29446b;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.newsletter h2{font-family:"Barlow Condensed";font-size:40px}
-.newsletter h2 span{color:var(--cyan)}
-.newsletter p{color:var(--muted);font-size:11px;margin-top:10px}
-footer{border-top:1px solid var(--line);padding:28px 0}
-.footer{display:flex;justify-content:space-between;align-items:center;gap:20px}
-footer p{font-size:10px;color:var(--muted)}
-/* ADMIN */
-.admin-section{display:none;padding:55px 0 80px;border-top:1px solid var(--line)}
-.admin-section.open{display:block}
-.admin-panel{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:10px}
-.admin-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.admin-title h2{font-family:"Barlow Condensed";font-size:35px}
-.admin-title span{font-size:10px;color:var(--green)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:8px}
+.hero{padding:65px 0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900;margin-bottom:15px}
+h1{font:900 clamp(65px,9vw,100px)/.85 "Barlow Condensed"}
+h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:13px;line-height:1.8;margin:22px 0}
+.btn{display:inline-block;background:var(--blue);padding:13px 18px;border-radius:5px;font-size:10px;font-weight:900}
+.hero-art{height:290px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,#194274,#0d1728);display:grid;place-items:center;font-size:100px}
+.ticker{background:#111c2c;padding:14px;text-align:center;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px}
+.section{padding:50px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.section-label{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
+h2{font:900 38px "Barlow Condensed"}
+h2 span{color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}
+.stat,.panel,.transfer-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:17px}
+.stat small{display:block;color:var(--muted);font-size:9px;font-weight:800}
+.stat strong{font:900 30px "Barlow Condensed";display:block;margin-top:5px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:5px;font-size:9px;font-weight:900;cursor:pointer}
+.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.search{background:var(--panel);border:1px solid var(--line);padding:10px;color:white;border-radius:5px;min-width:220px}
+.transfer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.transfer-card{transition:.2s}
+.transfer-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.transfer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tag{background:#438cff22;color:#8db9ff;padding:6px 8px;border-radius:4px;font-size:8px;font-weight:900}
+.tag.official{background:#39d6a022;color:var(--green)}
+.tag.rumour{background:#ffc96b22;color:var(--yellow)}
+.player-row{display:flex;align-items:center;gap:13px}
+.player-photo{width:75px;height:85px;object-fit:cover;object-position:top;border-radius:7px;background:#1a2a40}
+.player-info strong{font-size:13px}
+.player-info small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.clubs{display:flex;align-items:center;gap:9px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:10px}
+.clubs span{color:var(--cyan)}
+.demo{display:inline-block;margin-top:10px;background:#ffc96b18;color:var(--yellow);padding:5px 7px;font-size:7px;font-weight:900;border-radius:4px}
+.note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line)}
+.admin{padding:40px 0 70px;border-top:1px solid var(--line)}
+.admin-box{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:9px;font-weight:900;color:#b8c6d9}
+.field input,.field select,.field textarea{background:#080e18;border:1px solid var(--line);padding:11px;color:white;border-radius:5px}
+.field textarea{min-height:70px}
 .field.full{grid-column:1/-1}
-.field label{font-size:10px;font-weight:800;color:#aebbd0}
-.field input,.field textarea,.field select{
-background:#080d17;color:white;border:1px solid var(--line);
-border-radius:5px;padding:13px;font-size:12px;outline:none;width:100%
-}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
-.field textarea{min-height:100px;resize:vertical}
-.form-buttons{display:flex;gap:10px;margin-top:18px}
-.admin-list{margin-top:35px}
-.admin-list h3{font-size:14px;margin-bottom:15px}
-.admin-item{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
-.admin-item strong{font-size:12px}
-.admin-item p{font-size:10px;color:var(--muted);margin-top:5px}
-.admin-actions{display:flex;gap:7px}
-.danger{color:var(--red)}
-.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:white;padding:11px 15px;border-radius:5px;font-size:10px;font-weight:800}
-.success-btn{background:var(--green);border:0;color:#06130e;padding:12px 17px;border-radius:5px;font-size:10px;font-weight:900}
-.admin-login{max-width:400px;margin:20px auto;background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:10px}
-.admin-login input{width:100%;margin:12px 0;padding:13px;background:#080d17;border:1px solid var(--line);color:white;border-radius:5px}
-.notice{color:var(--muted);font-size:10px;line-height:1.7;margin-top:15px}
-.hidden{display:none!important}
-@media(max-width:800px){
-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#080b12;padding:25px;flex-direction:column;border-bottom:1px solid var(--line)}
-nav.open{display:flex}
-.menu{display:block}
-.hero{grid-template-columns:1fr;padding:55px 0}
-.hero-image{height:270px}
-.news-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
-.news-grid,.rumours{grid-template-columns:1fr}
-.hero h1{font-size:78px}
-.section-head h2{font-size:34px}
-.newsletter{flex-direction:column;align-items:flex-start;padding:25px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.admin-item{align-items:flex-start;flex-direction:column}
-.footer{flex-direction:column;text-align:center}
-}
+button.primary{background:var(--green);color:#07150f;border:0;padding:12px 16px;font-weight:900;border-radius:5px;margin-top:14px;cursor:pointer}
+button.secondary{background:#152236;color:white;border:1px solid var(--line);padding:9px 12px;border-radius:5px;cursor:pointer}
+.admin-list{margin-top:25px}
+.admin-item{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0;font-size:10px}
+.admin-item button{margin-left:5px}
+footer{padding:25px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;text-align:center}
+@media(max-width:750px){.hero{grid-template-columns:1fr}.hero-art{height:210px}nav{gap:10px}.stats{grid-template-columns:1fr 1fr}.transfer-grid{grid-template-columns:1fr}}
+@media(max-width:480px){nav a{font-size:8px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:75px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="container nav">
-<a href="#" class="logo">
-<div class="logo-icon">W</div>
-<div>WLUARIUS <em>SPORTS</em><small>FOOTBALL & TRANSFER NEWS</small></div>
-</a>
-<nav id="navigation">
-<a href="#feed">HABERLER</a>
-<a href="#rumours">SÖYLENTİLER</a>
-<a href="#admin" id="adminNav">YÖNETİM</a>
+<a class="brand" href="#">WLUARIUS <span>SPORTS</span></a>
+<nav>
+<a href="#radar">RADAR</a>
+<a href="#transfers">TRANSFERLER</a>
+<a href="#admin">YÖNETİM</a>
 </nav>
-<div class="header-right">
-<div class="live"><i></i> TRANSFER DESK</div>
-<button class="menu" id="menu">☰</button>
-</div>
 </div>
 </header>
-<main>
-<div class="container">
+
+<main class="container">
 <section class="hero">
 <div>
-<div class="eyebrow">GLOBAL TRANSFER DESK</div>
-<h1>TRANSFER<br><span>GÜNDEMİ.</span></h1>
-<p>Dünyanın dört bir yanından transfer haberleri, kulisler ve resmî açıklamalar. Futbolun transfer merkezi.</p>
-<a class="btn" href="#feed">HABERLERİ KEŞFET ↗</a>
+<div class="kicker">GLOBAL TRANSFER DESK</div>
+<h1>TRANSFER<br><span>RADAR.</span></h1>
+<p>Futbol dünyasındaki transfer hareketlerini tek merkezden takip et. Gelenler, gidenler, kiralıklar ve gündemdeki gelişmeler.</p>
+<a class="btn" href="#transfers">TRANSFERLERİ KEŞFET ↗</a>
 </div>
-<div class="hero-image">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1000" alt="Futbol stadyumu">
-<div>THE GAME NEVER STOPS.</div>
-</div>
+<div class="hero-art">⚽</div>
 </section>
-</div>
-<div class="ticker">
-<strong>WS TRANSFER DESK</strong>
-<span>✳ SON DAKİKA ✳ GLOBAL FUTBOL ✳ TRANSFER GÜNDEMİ ✳ AVRUPA FUTBOLU ✳ SÜPER LİG ✳</span>
-</div>
-<div class="container">
-<section class="section" id="feed">
+</main>
+
+<div class="ticker">✳ WLUARIUS SPORTS ✳ TRANSFER RADAR ✳ GLOBAL FOOTBALL ✳</div>
+
+<main class="container">
+<section class="section" id="radar">
 <div class="section-head">
-<div><div class="eyebrow">NEWSROOM</div><h2>TRANSFER <span>AKIŞI</span></h2></div>
-<div class="muted">WLUARIUS SPORTS</div>
+<div><div class="section-label">MARKET OVERVIEW</div><h2>TRANSFER <span>RADARI</span></h2></div>
 </div>
-<div class="filters" id="filters">
-<button class="filter active" data-filter="all">TÜMÜ</button>
-<button class="filter" data-filter="official">RESMÎ</button>
-<button class="filter" data-filter="strong">GÜÇLÜ KAYNAK</button>
-<button class="filter" data-filter="rumour">İDDİA</button>
+<div class="stats">
+<div class="stat"><small>TOPLAM TRANSFER</small><strong id="total">4</strong></div>
+<div class="stat"><small>RESMÎLEŞEN</small><strong id="official">0</strong></div>
+<div class="stat"><small>TRANSFER İDDİASI</small><strong id="rumours">2</strong></div>
+<div class="stat"><small>KİRALIK</small><strong id="loans">1</strong></div>
 </div>
-<div class="news-grid" id="newsGrid"></div>
+<p class="note">Aşağıdaki oyuncu kartları yalnızca tasarım demosudur. Gerçek transfer haberi veya iddiası değildir.</p>
 </section>
-<section class="section" id="rumours">
-<div class="section-head"><div><div class="eyebrow">TRANSFER MARKET</div><h2>TRANSFER <span>SÖYLENTİLERİ</span></h2></div></div>
-<div class="rumours" id="rumoursGrid"></div>
-</section>
-<section class="newsletter">
-<div><div class="eyebrow">JOIN WLUARIUS</div><h2>TRANSFERİN<br><span>GERİSİNDE KALMA.</span></h2><p>Wluarius Sports gelişmelerini takip et.</p></div>
-<a href="https://t.me/" target="_blank" class="btn">TELEGRAM'A KATIL ↗</a>
-</section>
-<section class="admin-section" id="admin">
-<div class="admin-panel">
-<div class="admin-title">
-<h2>YÖNETİCİ PANELİ</h2>
-<span>● LOCAL MODE</span>
+
+<section class="section" id="transfers">
+<div class="section-head">
+<div><div class="section-label">TRANSFER MARKET</div><h2>TRANSFER <span>HAREKETLERİ</span></h2></div>
 </div>
-<div id="loginBox" class="admin-login">
-<h3>Yönetici Girişi</h3>
-<p class="notice">İlk kurulumda kendi yönetici şifreni belirle.</p>
-<input id="adminPassword" type="password" placeholder="Yönetici şifresi">
-<button class="success-btn" id="loginButton">GİRİŞ YAP</button>
-<p class="notice" id="loginMessage"></p>
+<div class="toolbar">
+<div class="tabs">
+<button class="tab active" data-filter="all">TÜMÜ</button>
+<button class="tab" data-filter="incoming">GELENLER</button>
+<button class="tab" data-filter="outgoing">GİDENLER</button>
+<button class="tab" data-filter="loan">KİRALIK</button>
+<button class="tab" data-filter="rumour">İDDİALAR</button>
 </div>
-<div id="dashboard" class="hidden">
-<form id="newsForm">
+<input class="search" id="search" placeholder="Oyuncu veya kulüp ara...">
+</div>
+<div class="transfer-grid" id="transferGrid"></div>
+</section>
+
+<section class="admin" id="admin">
+<div class="admin-box">
+<div class="section-label">ADMIN DASHBOARD</div>
+<h2>YÖNETİCİ <span>PANELİ</span></h2>
+<p class="note">Bu demo paneli yalnızca bu tarayıcıda kayıt tutar. Gerçek sunucu güvenliği değildir.</p>
+<div id="login">
+<div class="field" style="max-width:350px;margin-top:15px">
+<label>YÖNETİCİ ŞİFRESİ</label>
+<input id="password" type="password" placeholder="İlk kullanımda şifre oluştur">
+</div>
+<button class="primary" onclick="login()">GİRİŞ YAP / ŞİFRE OLUŞTUR</button>
+<p class="note" id="loginMsg"></p>
+</div>
+
+<div id="dashboard" hidden>
+<form id="transferForm">
 <div class="form-grid">
-<div class="field full">
-<label>HABER BAŞLIĞI</label>
-<input id="title" maxlength="120" required placeholder="Örn: Beşiktaş transfer çalışmalarını sürdürüyor">
+<div class="field"><label>OYUNCU</label><input id="player" required></div>
+<div class="field"><label>TÜR</label><select id="kind"><option value="incoming">Gelen</option><option value="outgoing">Giden</option><option value="loan">Kiralık</option><option value="rumour">İddia</option></select></div>
+<div class="field"><label>AYRILDIĞI KULÜP</label><input id="from" required></div>
+<div class="field"><label>GİTTİĞİ KULÜP</label><input id="to" required></div>
+<div class="field"><label>FOTOĞRAF URL</label><input id="image" placeholder="https://..."></div>
+<div class="field"><label>TRANSFER BEDELİ</label><input id="fee" placeholder="Örn. 20 milyon €"></div>
+<div class="field"><label>DURUM</label><select id="status"><option>Resmî</option><option>Görüşmeler sürüyor</option><option>Anlaşma iddiası</option><option>Tamamlandı</option><option>Takipte</option></select></div>
+<div class="field"><label>KAYNAK</label><input id="source"></div>
+<div class="field full"><label>AÇIKLAMA</label><textarea id="desc"></textarea></div>
 </div>
-<div class="field full">
-<label>HABER AÇIKLAMASI</label>
-<textarea id="description" maxlength="600" required placeholder="Haberin detaylarını yaz..."></textarea>
-</div>
-<div class="field">
-<label>GÖRSEL URL</label>
-<input id="image" type="url" placeholder="https://...">
-</div>
-<div class="field">
-<label>KAYNAK ADI</label>
-<input id="source" maxlength="100" placeholder="Örn: Kulübün resmî sitesi">
-</div>
-<div class="field">
-<label>HABER TÜRÜ</label>
-<select id="type">
-<option value="official">Resmî açıklama</option>
-<option value="strong">Güçlü kaynak</option>
-<option value="rumour">Transfer iddiası</option>
-</select>
-</div>
-<div class="field">
-<label>KATEGORİ</label>
-<select id="category">
-<option value="superlig">Süper Lig</option>
-<option value="europe">Avrupa</option>
-<option value="other">Diğer</option>
-</select>
-</div>
-<div class="field full">
-<label>HABER KAYNAK LİNKİ (İSTEĞE BAĞLI)</label>
-<input id="sourceUrl" type="url" placeholder="https://...">
-</div>
-</div>
-<div class="form-buttons">
-<button class="success-btn" type="submit" id="saveButton">HABERİ YAYINLA</button>
-<button class="secondary-btn" type="button" id="cancelEdit">VAZGEÇ</button>
-</div>
-<p class="notice" id="formMessage"></p>
+<button class="primary" type="submit">TRANSFER EKLE</button>
+<button class="secondary" type="button" onclick="logout()">OTURUMU KAPAT</button>
 </form>
 <div class="admin-list">
-<h3>YAYINLANAN HABERLER</h3>
-<div id="adminNewsList"></div>
-</div>
-<div style="margin-top:25px">
-<button class="secondary-btn" id="logoutButton">OTURUMU KAPAT</button>
+<h3>KAYITLARI YÖNET</h3>
+<div id="adminList"></div>
 </div>
 </div>
 </div>
 </section>
-</div>
 </main>
-<footer>
-<div class="container footer">
-<a href="#" class="logo"><div class="logo-icon">W</div><div>WLUARIUS <em>SPORTS</em><small>FOOTBALL & TRANSFER NEWS</small></div></a>
-<p>© 2026 Wluarius Sports. Tüm hakları saklıdır.</p>
-<a href="#" class="muted">YUKARI ↑</a>
-</div>
-</footer>
+
+<footer>© 2026 WLUARIUS SPORTS · FOOTBALL & TRANSFER NEWS</footer>
+
 <script>
-const STORAGE_KEY="wluarius_news_v1";
-const AUTH_KEY="wluarius_admin_session";
-const PASSWORD_KEY="wluarius_admin_password";
-const demoNews=[
-{
-id:"demo1",title:"Wluarius Sports yayın hayatına başladı",
-description:"Wluarius Sports futbol ve transfer dünyasından gelişmeleri tek merkezde takip etmek için hazırlandı. Bu bir örnek haberdir.",
-image:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700",
-source:"Wluarius Sports",sourceUrl:"",
-type:"strong",category:"europe",date:"17.12.2026"
-},
-{
-id:"demo2",title:"Transfer piyasasında hareketlilik",
-description:"Avrupa futbolunda kulüpler kadro planlamalarını sürdürüyor. Bu içerik örnek amaçlıdır.",
-image:"https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=700",
-source:"Wluarius Sports",sourceUrl:"",
-type:"rumour",category:"superlig",date:"17.12.2026"
-}
+const demo=[
+{id:1,player:"Orkun Kökçü",from:"Beşiktaş",to:"Demo Kulüp",kind:"rumour",status:"Demo senaryosu",fee:"Örnek bedel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%B6k%C3%A7%C3%BC_in_the_international_match_in_March_2024_%28Cropped%29.jpg?width=400"},
+{id:2,player:"Mohamed Salah",from:"Demo Kulüp A",to:"Demo Kulüp B",kind:"incoming",status:"Demo senaryosu",fee:"Örnek bedel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Mohamed_salah.jpg?width=400"},
+{id:3,player:"Erling Haaland",from:"Demo Kulüp A",to:"Demo Kulüp B",kind:"outgoing",status:"Demo senaryosu",fee:"Örnek bedel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg?width=400"},
+{id:4,player:"Kylian Mbappé",from:"Demo Kulüp A",to:"Demo Kulüp B",kind:"loan",status:"Demo senaryosu",fee:"Örnek kiralık işlem",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_France_v_Sweden_6.30.26-216.jpg?width=400"}
 ];
-let news=loadNews();
-let editingId=null;
-let currentFilter="all";
-function loadNews(){
-try{
-const saved=localStorage.getItem(STORAGE_KEY);
-return saved?JSON.parse(saved):demoNews;
-}catch(e){return demoNews}
-}
-function saveNews(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(news));
-}
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[char]));
-}
-function validImage(url){
-try{
-const u=new URL(url);
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch{return ""}
-}
-const labels={
-official:"RESMÎ",
-strong:"GÜÇLÜ KAYNAK",
-rumour:"İDDİA"
-};
-function renderNews(){
-const grid=document.getElementById("newsGrid");
-const filtered=news.filter(n=>currentFilter==="all"||n.type===currentFilter);
-grid.innerHTML="";
-if(!filtered.length){
-grid.innerHTML='<p class="muted">Bu kategoride henüz haber yok.</p>';
-return;
-}
-filtered.forEach(n=>{
-const card=document.createElement("article");
-card.className="news-card";
-const image=validImage(n.image);
-card.innerHTML=`
-<div class="news-img">
-${image?`<img src="${escapeHTML(image)}" alt="" loading="lazy">`:""}
-<span class="badge ${n.type}">${labels[n.type]}</span>
-</div>
-<div class="news-body">
-<div class="news-meta"><span>${escapeHTML(n.date)}</span><span>WLUARIUS DESK</span></div>
-<h3>${escapeHTML(n.title)}</h3>
-<p>${escapeHTML(n.description)}</p>
-${n.source?`<span class="source">Kaynak: ${escapeHTML(n.source)}</span>`:""}
-${n.sourceUrl?`<a class="source" href="${escapeHTML(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Kaynağı incele ↗</a>`:""}
-</div>`;
-grid.appendChild(card);
-});
-}
-function renderAdminList(){
-const list=document.getElementById("adminNewsList");
-list.innerHTML="";
-if(!news.length){
-list.innerHTML='<p class="muted">Henüz haber eklenmemiş.</p>';
-return;
-}
-news.forEach(n=>{
-const item=document.createElement("div");
-item.className="admin-item";
-item.innerHTML=`
-<div><strong>${escapeHTML(n.title)}</strong><p>${labels[n.type]} · ${escapeHTML(n.date)}</p></div>
-<div class="admin-actions">
-<button class="small-btn" data-edit="${escapeHTML(n.id)}">DÜZENLE</button>
-<button class="small-btn danger" data-delete="${escapeHTML(n.id)}">SİL</button>
-</div>`;
-list.appendChild(item);
-});
-}
-function renderRumours(){
-const rumours=news.filter(n=>n.type==="rumour").slice(0,8);
-document.getElementById("rumoursGrid").innerHTML=rumours.length?
-rumours.map(n=>`
-<div class="rumour">
-<div><strong>${escapeHTML(n.title)}</strong><p>${escapeHTML(n.description.slice(0,100))}</p></div>
-<span class="status">İDDİA</span>
-</div>`).join("")
-:'<p class="muted">Henüz transfer iddiası yayınlanmadı.</p>';
-}
+
+let transfers=JSON.parse(localStorage.getItem("wluariusTransfers")||"null")||demo;
+let filter="all";
+let editing=null;
+
+function save(){localStorage.setItem("wluariusTransfers",JSON.stringify(transfers))}
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 function render(){
-renderNews();
-renderAdminList();
-renderRumours();
+let q=document.getElementById("search").value.toLocaleLowerCase("tr");
+let list=transfers.filter(t=>(filter==="all"||t.kind===filter)&&[t.player,t.from,t.to].join(" ").toLocaleLowerCase("tr").includes(q));
+document.getElementById("transferGrid").innerHTML=list.length?list.map(t=>`
+<article class="transfer-card">
+<div class="transfer-top">
+<span class="tag ${t.kind==="rumour"?"rumour":t.status==="Resmî"?"official":""}">${t.kind==="rumour"?"TRANSFER İDDİASI":t.kind==="loan"?"KİRALIK":t.kind==="incoming"?"GELEN TRANSFER":"GİDEN TRANSFER"}</span>
+<span style="font-size:9px;color:var(--muted)">DEMO</span>
+</div>
+<div class="player-row">
+<img class="player-photo" src="${escapeHTML(t.image)}" alt="${escapeHTML(t.player)}" onerror="this.style.display='none'">
+<div class="player-info"><strong>${escapeHTML(t.player)}</strong><small>${escapeHTML(t.fee||"Bedel açıklanmadı")}</small><span class="demo">TASARIM DEMOSU · GERÇEK HABER DEĞİL</span></div>
+</div>
+<div class="clubs">${escapeHTML(t.from)} <span>→</span> ${escapeHTML(t.to)}</div>
+<p class="note">${escapeHTML(t.status)}</p>
+</article>`).join(""):'<div class="empty">Bu filtreye uygun transfer bulunamadı.</div>';
+
+document.getElementById("total").textContent=transfers.length;
+document.getElementById("official").textContent=transfers.filter(t=>t.status==="Resmî"||t.status==="Tamamlandı").length;
+document.getElementById("rumours").textContent=transfers.filter(t=>t.kind==="rumour").length;
+document.getElementById("loans").textContent=transfers.filter(t=>t.kind==="loan").length;
+renderAdmin();
 }
-document.querySelectorAll(".filter").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-currentFilter=button.dataset.filter;
-renderNews();
-});
-});
-const admin=document.getElementById("admin");
-document.getElementById("adminNav").addEventListener("click",e=>{
-e.preventDefault();
-admin.classList.add("open");
-admin.scrollIntoView({behavior:"smooth"});
-});
-function showDashboard(){
-document.getElementById("loginBox").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
+
+document.querySelector(".tabs").addEventListener("click",e=>{
+if(!e.target.dataset.filter)return;
+filter=e.target.dataset.filter;
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===e.target));
 render();
-}
-document.getElementById("loginButton").addEventListener("click",()=>{
-const entered=document.getElementById("adminPassword").value;
-let stored=localStorage.getItem(PASSWORD_KEY);
-if(!stored){
-if(entered.length<8){
-document.getElementById("loginMessage").textContent="İlk şifren en az 8 karakter olmalı.";
-return;
-}
-localStorage.setItem(PASSWORD_KEY,entered);
-stored=entered;
-}
-if(entered===stored){
-sessionStorage.setItem(AUTH_KEY,"yes");
-showDashboard();
-}else{
-document.getElementById("loginMessage").textContent="Şifre yanlış.";
-}
 });
-if(sessionStorage.getItem(AUTH_KEY)==="yes")showDashboard();
-function resetForm(){
-editingId=null;
-document.getElementById("newsForm").reset();
-document.getElementById("saveButton").textContent="HABERİ YAYINLA";
-document.getElementById("formMessage").textContent="";
+document.getElementById("search").addEventListener("input",render);
+
+function login(){
+let val=document.getElementById("password").value;
+let saved=localStorage.getItem("wluariusPassword");
+if(!saved){
+if(val.length<8){document.getElementById("loginMsg").textContent="Şifre en az 8 karakter olmalı.";return}
+localStorage.setItem("wluariusPassword",val);
+sessionStorage.setItem("wluariusAdmin","yes");
+}else if(val===saved){sessionStorage.setItem("wluariusAdmin","yes")}
+else{document.getElementById("loginMsg").textContent="Şifre yanlış.";return}
+document.getElementById("login").hidden=true;
+document.getElementById("dashboard").hidden=false;
+renderAdmin();
 }
-document.getElementById("newsForm").addEventListener("submit",e=>{
+function logout(){
+sessionStorage.removeItem("wluariusAdmin");
+document.getElementById("login").hidden=false;
+document.getElementById("dashboard").hidden=true;
+}
+document.getElementById("transferForm").addEventListener("submit",e=>{
 e.preventDefault();
-if(sessionStorage.getItem(AUTH_KEY)!=="yes")return;
-const title=document.getElementById("title").value.trim();
-const description=document.getElementById("description").value.trim();
-const image=document.getElementById("image").value.trim();
-const source=document.getElementById("source").value.trim();
-const sourceUrl=document.getElementById("sourceUrl").value.trim();
-if(sourceUrl&&!validImage(sourceUrl)&&!/^https?:\/\//i.test(sourceUrl)){
-document.getElementById("formMessage").textContent="Kaynak bağlantısı geçerli değil.";
-return;
-}
-const item={
-id:editingId||("news_"+Date.now()),
-title,description,
-image:validImage(image),
-source,sourceUrl,
-type:document.getElementById("type").value,
-category:document.getElementById("category").value,
-date:new Date().toLocaleDateString("tr-TR")
+if(sessionStorage.getItem("wluariusAdmin")!=="yes")return;
+let item={
+id:editing||Date.now(),
+player:player.value.trim(),
+kind:kind.value,
+from:document.getElementById("from").value.trim(),
+to:document.getElementById("to").value.trim(),
+image:image.value.trim(),
+fee:fee.value.trim(),
+status:status.value,
+source:source.value.trim(),
+desc:desc.value.trim()
 };
-if(editingId){
-news=news.map(n=>n.id===editingId?item:n);
-}else{
-news.unshift(item);
-}
-try{
-saveNews();
-resetForm();
-render();
-document.getElementById("formMessage").textContent="Haber başarıyla kaydedildi.";
-}catch(err){
-document.getElementById("formMessage").textContent="Kayıt yapılamadı. Depolama alanı dolmuş olabilir.";
-}
+if(editing)transfers=transfers.map(t=>t.id===editing?item:t);
+else transfers.unshift(item);
+editing=null;save();e.target.reset();render();
 });
-document.getElementById("adminNewsList").addEventListener("click",e=>{
-if(sessionStorage.getItem(AUTH_KEY)!=="yes")return;
-const edit=e.target.dataset.edit;
-const del=e.target.dataset.delete;
-if(edit){
-const n=news.find(x=>x.id===edit);
-if(!n)return;
-editingId=n.id;
-document.getElementById("title").value=n.title;
-document.getElementById("description").value=n.description;
-document.getElementById("image").value=n.image;
-document.getElementById("source").value=n.source;
-document.getElementById("sourceUrl").value=n.sourceUrl||"";
-document.getElementById("type").value=n.type;
-document.getElementById("category").value=n.category;
-document.getElementById("saveButton").textContent="DEĞİŞİKLİKLERİ KAYDET";
-document.getElementById("newsForm").scrollIntoView({behavior:"smooth"});
+function renderAdmin(){
+if(!document.getElementById("adminList"))return;
+document.getElementById("adminList").innerHTML=transfers.map(t=>`
+<div class="admin-item">
+<strong>${escapeHTML(t.player)} · ${escapeHTML(t.from)} → ${escapeHTML(t.to)}</strong>
+<div><button class="secondary" onclick="editTransfer(${t.id})">DÜZENLE</button><button class="secondary" onclick="deleteTransfer(${t.id})">SİL</button></div>
+</div>`).join("");
 }
-if(del){
-if(!confirm("Bu haberi silmek istediğine emin misin?"))return;
-news=news.filter(n=>n.id!==del);
-saveNews();
-render();
+function editTransfer(id){
+let t=transfers.find(x=>x.id===id);if(!t)return;
+editing=id;
+player.value=t.player;kind.value=t.kind;
+document.getElementById("from").value=t.from;
+document.getElementById("to").value=t.to;
+image.value=t.image||"";fee.value=t.fee||"";
+status.value=t.status;source.value=t.source||"";
+desc.value=t.desc||"";
+document.getElementById("transferForm").scrollIntoView({behavior:"smooth"});
 }
-});
-document.getElementById("cancelEdit").addEventListener("click",resetForm);
-document.getElementById("logoutButton").addEventListener("click",()=>{
-sessionStorage.removeItem(AUTH_KEY);
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("loginBox").classList.remove("hidden");
-document.getElementById("adminPassword").value="";
-});
-document.getElementById("menu").addEventListener("click",()=>{
-document.getElementById("navigation").classList.toggle("open");
-});
+function deleteTransfer(id){
+if(!confirm("Bu transfer silinsin mi?"))return;
+transfers=transfers.filter(t=>t.id!==id);save();render();
+}
 render();
 </script>
 </body>
